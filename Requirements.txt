@@ -1,0 +1,61 @@
+DEVELOPERS ARENA – DATA SCIENCE INTERNSHIP
+Week 2 task documentation
+ 
+Project Overview
+
+This week’s project is a student grade calculator. It takes the name of the person and their marks as input, calculates the grade by a predefined criterion, and displays their grade and an encouraging message, respectively. The program also checks the input before proceeding with the calculation.
+
+Setup Instructions
+
+·       Install VS Code on your computer.
+·       Install the Python extension in the extensions tab.
+·       Create a new Python file, save it and rename it as in the ‘.py’ form.
+·       Write the task code( see code structure)  in the file and save it again.
+·       Run it and enter the requested information when needed.
+
+Code Structure (With code and structure explained)
+# Student Grade Calculator
+def calculate_grade(marks):
+if marks >= 90:
+return "A", "Excellent Work! Keep shining! "
+elif marks >= 80:
+return "B", "Very Good! Keep it up! "
+elif marks >= 70:
+return "C", "Good Job! You can do even better! "
+elif marks >= 60:
+return "D", "Keep Working Hard! You are improving! "
+else:
+return "F", "Don't give up! Practice makes perfect! "
+# Get student name
+student_name = input("Enter student name: ")
+# Validate marks input
+while True:
+try:
+marks = int(input("Enter marks (0-100): "))
+if 0 <= marks <= 100:
+break
+else:
+print(" Invalid input! Please enter marks between 0 and 100.")
+except ValueError:
+print("Invalid input! Please enter a numeric value.")
+# Calculate grade and message
+grade, message = calculate_grade(marks)
+# Display result
+print("RESULT FOR", student_name.upper() + ":")
+print("Marks:", str(marks) + "/100")
+print("Grade:", grade)
+print("Message:", message)
+
+The code starts with defining a function using the if-else  statements to calculate the grade of the person, and accordingly provide an encouraging message
+After that we take input from the user for the student’s name , using the input command
+Then using the while loop we validate if the value given by the user is valid or not (between 0 and 100), if it lies between 0 and 100 , the loop breaks and prints the output , else, it displays the message of invalid input and asks the user to enter a correct value
+Finally the student’s name, their marks , grade and encouraging message is accordingly printed in the terminal.
+
+Technical Details
+
+The program initially starts with defining a function to calculate grade using the if-else statement
+To validate that function we use a while loop again having if-else statements to check if the value given by the user is right or not
+Then if the user by chance enters values other than a numeric value in the marks variable then the code expects a value error and asks the user to enter a numeric value
+
+
+
